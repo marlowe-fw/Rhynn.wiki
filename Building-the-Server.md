@@ -30,6 +30,7 @@ Download: http://sourceforge.net/projects/boost/files/boost
 The generated libs will be under `BOOSTDIR/stage/lib`
 
 Later you are going to reference:
+
 * Lib: `libboost_regex-vc100-mt-x_xx.lib`
 * Lib Dir: `BOOSTDIR/stage/lib`
 * Include Dir: `BOOSTDIR`
@@ -38,6 +39,7 @@ Later you are going to reference:
 Make sure you install the libraries and include files along with the MySQL Community Server. You should be asked during installation. Create an environment variable which points to the MySQL top level directory, e.g. `MYSQLDIR` which contains the `include` and `lib` directories.
 
 Later you are going to reference:
+
 * Lib: `libmysql.lib`
 * Lib Dir: `MYSQLDIR/lib`
 * Include Dir: `MYSQLDIR/include`
@@ -57,12 +59,12 @@ The following guide explains how to compile the library files using Visual Studi
 * Under C++: Additional Include Directories: `%MYSQLPPDIR%\include`
 * Under Linker: Additional Library Directories: `%MYSQLPPDIR%\lib`
 
-Build the project, output libraries will be at %MYSQLPPDIR%\vc2008\Release, and %MYSQLPPDIR%\vc2008\Debug, respectively.
+Build the project, output libraries will be at `%MYSQLPPDIR%\vc2008\Release`, and `%MYSQLPPDIR%\vc2008\Debug`, respectively.
 
 Later you are going to reference:
-* Lib: `mysqlpp.lib` or `mysqlpp_d.lib` (debug version)
-* Lib Dir: `%MYSQLPPDIR%\vc2008\Release`  or `%MYSQLPPDIR%\vc2008\Debug`
-* Incldue Dir: `%MYSQLPPDIR%\lib`
-* `mysqlpp.dll` / `mysqlpp_d.dll` will later have to be copied into the directory where the server is executed.
 
+* Lib: `mysqlpp.lib` or `mysqlpp_d.lib` (debug version)
+* Lib Dir: `%MYSQLPPDIR%\vc2008\Release` or `%MYSQLPPDIR%\vc2008\Debug`
+* Incldue Dir: `%MYSQLPPDIR%\lib`
+* `mysqlpp.dll` / `mysqlpp_d.dll` will later have to be copied into the directory where the server is executed
 
