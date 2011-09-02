@@ -54,8 +54,8 @@ The following guide explains how to compile the library files using Visual Studi
 * In Visual Studio open the Visual Studio 2008 Solution and convert to 2010 format if you use VS 2010 (you should be prompted)
 * Open the **mysqlpp** project
 * Adjust the properties (right-click on project, select properties) for both release and debug configuration as follows:
-** Under C++: Additional Include Directories: `%MYSQLPPDIR%\include`
-** Under Linker: Additional Library Directories: `%MYSQLPPDIR%\lib`
+* Under C++: Additional Include Directories: `%MYSQLPPDIR%\include`
+* Under Linker: Additional Library Directories: `%MYSQLPPDIR%\lib`
 
 Build the project, output libraries will be at %MYSQLPPDIR%\vc2008\Release, and %MYSQLPPDIR%\vc2008\Debug, respectively.
 
