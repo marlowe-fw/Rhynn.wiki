@@ -41,14 +41,14 @@ The solution will reside under `Rhynn/server/MinServer` which is `MINSERVER_BASE
 * Empty Project
 
 ## Notes for Adding the Sub-Projects
-I recommend that the folder structure in the various sub-projects be reflected in the same way in your IDE. That means in Visual Studio, you should add the source files folder by folder and create a filter for each sub-folder such that you can copy each source file in a sub-folder to its filter equivalent in the VS project.
+I recommend that the folder structure in the various sub-projects be reflected in the same way in your IDE. That means in Visual Studio, you should add the source files folder by folder and create a filter (a folder in the solution view) for each sub-folder such that you can copy each source file in a sub-folder to its filter equivalent in the VS project.
 
 ## Building sources under Rhynn/server/MinServer/MinServer
 This is the low-level server core which lays the foundation for the FWServer sources.
 
 ### Project and Files
 * The project should already exist in the solution if you followed above steps
-* Add files under `Rhynn/server/MinServer/MinServer` to the MinServer project in the solution. As mentioned, I recommend you create filters for any sub-folder, see screenshot below on how it could look in the end.
+* Add files under `Rhynn/server/MinServer/MinServer` to the MinServer project in the solution. As mentioned, I recommend you create filters for any sub-folder.
 
 ### Project Settings
 * Right-click on project - Properties
@@ -75,9 +75,68 @@ Game entity definitions.
 
 * Properties, All Configurations:
 * Common Properties / Framework and References: Reference the FWUtil project
-* Configuration Properties / C++ / General / Additional Include Directories add these entries:
-+ %BOOSTDIR%
-+ %MYSQLPPDIR%\lib
-+ %MYSQLDIR%\include
-+ %MINSERVER_BASE%\FWUtil
+* Configuration Properties / C++ / General / Additional Include Directories: add these entries:
+ * `%BOOSTDIR%`
+ * `%MYSQLPPDIR%\lib`
+ * `%MYSQLDIR%\include`
+ * `%MINSERVER_BASE%\FWUtil`
+* Build Debug and Release configuration
+
+## Building sources under Rhynn/server/MinServer/FWServer
+Game entity definitions.
+
+### Project and Files
+* Add Project to solution / C++ / Win32 Console App / FWServer / Static Library / No Precompiled header
+* Add files under `Rhynn/server/MinServer/FWServer`
+
+### Project Settings
+
+* Properties, All Configurations:
+* Common Properties / Framework and References: Reference these projects:
+ * FWUtil
+ * FWWorld
+ * MinServer
+* Configuration Properties / C++ / General / Additional Include Directories: add these entries:
+ * `%BOOSTDIR%`
+ * `%MYSQLPPDIR%\lib`
+ * `%MYSQLDIR%\include`
+ * `%MINSERVER_BASE%\FWUtil`
+ * `%MINSERVER_BASE%\FWWorld`
+ * `%MINSERVER_BASE%\MinServer`
+* Build Debug and Release configuration
+
+## Building sources under Rhynn/server/MinServer/FWServerLauncher
+Game entity definitions.
+
+### Project and Files
+* Add Project to solution / C++ / Win32 Console App / FWServerLauncher / Static Library / No Precompiled header
+* Add files under `Rhynn/server/MinServer/FWServerLauncher`
+
+### Project Settings
+
+* Properties, All Configurations:
+* Common Properties / Framework and References: Reference these projects:
+ * FWUtil
+ * FWWorld
+ * MinServer
+ * FWServer
+* Configuration Properties / C++ / General / Additional Include Directories: add these entries:
+ * `%BOOSTDIR%`
+ * `%MYSQLPPDIR%\lib`
+ * `%MYSQLDIR%\include`
+ * `%MINSERVER_BASE%\FWUtil`
+ * `%MINSERVER_BASE%\FWWorld`
+ * `%MINSERVER_BASE%\MinServer`
+ * `%MINSERVER_BASE%\FWServer`
+
+At this point you will have to reference the libraries in the properties. The actual libraries referenced differ between the debug and release configuration. See noted below where you need to adjust release and debug configuration separately.
+
+* Linker / General / Additional Library Directories
+ * `%BOOSTDIR%\stage\lib`
+ * for debug: `%MYSQLPPDIR%\vc2008\Debug`, for release: `%MYSQLPPDIR%\vc2008\Release`
+ * `%MYSQLDIR%\lib`
+* Linker / General / Additional Library Directories / Input / Additional Dependencies
+ * for debug: `mysqlpp_d.lib`, for release: `mysqlpp.lib`
+ * `libmysql.lib`
+ * `libboost_regex-vc100-mt-x_x.lib` (replace x_x with the actual version)
 * Build Debug and Release configuration
