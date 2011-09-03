@@ -9,3 +9,16 @@ For game content administration there is an additional component named the **Wor
 Additional tools help with the development of the server itself: The **MessageGenerator** for creating and adjusting messages which are exchanged by the server and the client and also the **DBMapper** which can map database tables to c++ classes.
 
 The Rhynn server uses the **MySQL** database server software for storage.  
+
+## The Server
+* [Building the Server](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server:-Required-Third-Party-Components)
+* [Running the Server]() (todo)
+* [Building and Using the MessageGenerator]() (todo)
+* [Building and Using the DBMapper] (todo)
+
+## The Client
+* [Building the Client]() (todo)
+* [Running the Client]() (todo)
+
+## The WorldBuilder
+* [WorldBuilder Setup] (todo)
