@@ -1,5 +1,7 @@
 Note: This guide uses windows conventions (e.g. .lib and .dll for library files) in some places but the process should be pretty much identical on other systems.
 
+If you have already set up the third-party components on your system, read how to [build the server sources](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server).
+
 In order to compile some parts of the server, you will need to have these tools and libraries on your system:
 
 ## Services / Software
