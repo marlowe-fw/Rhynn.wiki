@@ -1,0 +1,10 @@
+The WorldBuilder is Rhynn's "Level Editor". It is web-based, meaning it runs in the browser and needs a web server run locally if you want to use it on your machine.
+
+## Required Programs
+* [Apache Server Software](http://httpd.apache.org/) (only required for WorldBuilder)
+* [PHP](http://www.php.net) (only required for WorldBuilder)
+
+For setting up Apache and PHP, see any of the many tutorials out there.
+
+## WorldBuilder Configuration
+todo
