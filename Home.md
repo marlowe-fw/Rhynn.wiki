@@ -12,7 +12,7 @@ The Rhynn server uses the **MySQL** database server software for storage.
 
 ## The Server
 * [Building the Server](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server:-Required-Third-Party-Components)
-* [Running the Server]() (todo)
+* [Running the Server](https://github.com/marlowe-fw/Rhynn/wiki/Running-the-Server) 
 * [Building and Using the MessageGenerator]() (todo)
 * [Building and Using the DBMapper]() (todo)
 
