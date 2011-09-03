@@ -4,16 +4,21 @@ If you have already set up the third-party components on your system, read how t
 
 In order to compile some parts of the server, you will need to have these tools and libraries on your system:
 
-## Services / Software
-* [MySQL](http://www.mysql.com/) (Database Server for storing all Rhynn data)
+* [MySQL](http://www.mysql.com): Database Server for storing all Rhynn data
+* [mysql++](http://tangentsoft.net/mysql++/): C++ wrapper library for the low-level mysql C-API
+* [Boost C++ Library](http://www.boost.org/): Powerful utility library
 
-Install MySQL with default settings or as you see fit. Just make sure you install MySQL with include files and libraries when asked. 
+### MySQL Community Server and Development Files
 
-## Libraries
-* [Boost C++ Library](http://www.boost.org/)
-* [MySQL](http://www.mysql.com/) (library files)
-* [mysql++](http://tangentsoft.net/mysql++/)
-* [Qt](http://qt.nokia.com/) (only required for the MessageGenerator and DBMapper)
+Download MySQL Community Server: http://dev.mysql.com/downloads/mysql/  
+If not already present on your system, install MySQL Community Server with default settings or as you see fit. When you install make sure you install MySQL with include files and libraries when asked. You should be given the option to include them during installation. 
+Create an environment variable which points to the MySQL top level directory, e.g. `MYSQLDIR` which contains the `include` and `lib` directories.
+
+Later you are going to reference:
+
+* Lib: `libmysql.lib`
+* Lib Dir: `MYSQLDIR/lib`
+* Include Dir: `MYSQLDIR/include`
 
 ### Boost Setup
 Most boost functionality resides in header files. However some modules need to be built before use. The server makes use of the regex module which requires building.
@@ -34,15 +39,6 @@ Later you are going to reference:
 * Lib: `libboost_regex-vc100-mt-x_xx.lib`
 * Lib Dir: `BOOSTDIR/stage/lib`
 * Include Dir: `BOOSTDIR`
-
-### MySQL setup
-Make sure you install the libraries and include files along with the MySQL Community Server. You should be asked during installation. Create an environment variable which points to the MySQL top level directory, e.g. `MYSQLDIR` which contains the `include` and `lib` directories.
-
-Later you are going to reference:
-
-* Lib: `libmysql.lib`
-* Lib Dir: `MYSQLDIR/lib`
-* Include Dir: `MYSQLDIR/include`
 
 ### mysql++ setup
 C++ wrapper for the MySQL C API
