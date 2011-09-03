@@ -109,8 +109,8 @@ Game entity definitions.
 Game entity definitions.
 
 ### Project and Files
-* Add Project to solution / C++ / Win32 Console App / FWServerLauncher / Static Library / No Precompiled header
-* Add files under `Rhynn/server/MinServer/FWServerLauncher`
+* Add Project to solution / C++ / Win32 Console App / FWServerLauncher / *Console Application* / Empty Project
+* Add files under `Rhynn/server/MinServer/FWShutdown`
 
 ### Project Settings
 
@@ -138,5 +138,22 @@ At this point you will have to reference the libraries in the properties. The ac
 * Linker / General / Additional Library Directories / Input / Additional Dependencies
  * for debug: `mysqlpp_d.lib`, for release: `mysqlpp.lib`
  * `libmysql.lib`
- * `libboost_regex-vc100-mt-x_x.lib` (replace x_x with the actual version)
+ * `libboost_regex-vc100-mt-x_xx.lib` (replace x_xx with the actual version)
 * Build Debug and Release configuration
+
+## Building sources under Rhynn/server/MinServer/FWShutdown
+Game entity definitions.
+
+### Project and Files
+* Add Project to solution / C++ / Win32 Console App / FWShutdown / *Console Application* / Empty Project
+* Add files under `Rhynn/server/MinServer/FWShutdown`
+
+### Project Settings
+
+* Properties, All Configurations:
+* Common Properties / Framework and References: Reference the MinServer project
+* Configuration Properties / C++ / General / Additional Include Directories: add these entries:
+ * `%MINSERVER_BASE%\MinServer`
+* Build Release configuration
+
+That's it for building the server. Next step is to initialize the database and get the server operational.
