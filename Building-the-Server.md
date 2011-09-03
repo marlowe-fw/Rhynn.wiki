@@ -157,4 +157,4 @@ Game entity definitions.
 * Build Release configuration
 
 ## Continue
-That's it for building the server. Next step is to initialize the database and get the server operational.
+That's it for building the server. Next step is to [configure and run the server](https://github.com/marlowe-fw/Rhynn/wiki/Running-the-Server).
