@@ -21,4 +21,4 @@ The Rhynn server uses the **MySQL** database server software for storage.
 * [Running the Client]() (todo)
 
 ## The WorldBuilder
-* [WorldBuilder Setup]() (todo)
+* [WorldBuilder Setup](https://github.com/marlowe-fw/Rhynn/wiki/WorldBuilder-Setup) 
