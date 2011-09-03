@@ -6,10 +6,8 @@ In order to compile some parts of the server, you will need to have these tools 
 
 ## Services / Software
 * [MySQL](http://www.mysql.com/) (Database Server for storing all Rhynn data)
-* [Apache Server Software](http://httpd.apache.org/) (only required for WorldBuilder)
-* [PHP](http://www.php.net) (only required for WorldBuilder)
 
-Install MySQL with default settings or as you see fit. Just make sure you install MySQL with include files and libraries when asked. For setting up Apache and PHP, see any of the many tutorials out there - you only need Apache + PHP for the WorldBuilder, "Rhynn's level editor".
+Install MySQL with default settings or as you see fit. Just make sure you install MySQL with include files and libraries when asked. 
 
 ## Libraries
 * [Boost C++ Library](http://www.boost.org/)
