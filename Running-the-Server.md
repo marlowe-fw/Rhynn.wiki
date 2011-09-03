@@ -25,21 +25,21 @@ You will be prompted for your password and if the scripts are read into MySQL su
 
 ## Configuration
 
-* Adjust the config file Rhynn/server/MinServer/config.txt:
+* Adjust the config file `Rhynn/server/MinServer/config.txt`:
 Change the values under `[database]` settings at the beginning of the file to match your database access settings.
 There should be no need to adjust anything else.
-* Copy Rhynn/server/MinServer/config.txt AND Rhynn/server/MinServer/config_world.txt into the Rhynn/server/MinServer/Release and Rhynn/server/MinServer/Debug folders
-* Create a folder named "logs" in the Rhynn/server/MinServer/Release and Rhynn/server/MinServer/Debug folders, the log file will go there.
+* Copy `Rhynn/server/MinServer/config.txt` AND `Rhynn/server/MinServer/config_world.txt` into the Rhynn/server/MinServer/Release (and Debug) folder
+* Create a folder named "logs" in the Rhynn/server/MinServer/Release (and Debug) folder, the log file will go there.
 
 ## Start the Server
 
-Execute Rhynn/server/MinServer/Release/FWServerLauncher.exe
+Execute `Rhynn/server/MinServer/Release/FWServerLauncher.exe`
 
 If all works fine you should see the server starting up and staying up, waiting for clients to connect.
 If the server seems to just briefly launch and then shut down again, launch it manually from a command window and see what the output is.
 
 ## Stop the Server
 
-Execute Rhynn/server/MinServer/Release/FWShutdown.exe
+Execute `Rhynn/server/MinServer/Release/FWShutdown.exe`
 
 The server should receive the signal to stop and terminate.
