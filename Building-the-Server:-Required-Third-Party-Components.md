@@ -26,6 +26,7 @@ Download: http://sourceforge.net/projects/boost/files/boost
 * build boost itself by invoking `bjam` on the console in the boost directory: 
 `bjam --with-regex --toolset=msvc-10.0 --variant=release stage`
 
+**Note:** The `--toolset==msvc-10.0` param will use the Visual Studio 2010 compiler to build boost. if you're using another compiler, specify that in the `--toolset parameter`, see the boost [build documentation](http://www.boost.org/boost-build2/doc/html/bbv2/reference/tools.html#bbv2.reference.tools.compilers) for valid compilers which are supported out of the box.  
 The generated libs will be under `BOOSTDIR/stage/lib`
 
 Later you are going to reference:
