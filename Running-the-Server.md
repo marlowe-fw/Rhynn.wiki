@@ -29,7 +29,7 @@ You will be prompted for your password and if the scripts are read into MySQL su
 Change the values under `[database]` settings at the beginning of the file to match your database access settings.
 There should be no need to adjust anything else.
 * Copy Rhynn/server/MinServer/config.txt AND Rhynn/server/MinServer/config_world.txt into the Rhynn/server/MinServer/Release and Rhynn/server/MinServer/Debug folders
-* Create a folder "logs" named logs in the Rhynn/server/MinServer/Release and Rhynn/server/MinServer/Debug folders, the log file will go there.
+* Create a folder named "logs" in the Rhynn/server/MinServer/Release and Rhynn/server/MinServer/Debug folders, the log file will go there.
 
 ## Start the Server
 
