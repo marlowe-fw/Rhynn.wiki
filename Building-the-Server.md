@@ -156,4 +156,5 @@ Game entity definitions.
  * `%MINSERVER_BASE%\MinServer`
 * Build Release configuration
 
+## Continue
 That's it for building the server. Next step is to initialize the database and get the server operational.
