@@ -66,3 +66,6 @@ Later you are going to reference:
 * Lib Dir: `%MYSQLPPDIR%\vc2008\Release` or `%MYSQLPPDIR%\vc2008\Debug`
 * Incldue Dir: `%MYSQLPPDIR%\lib`
 * `mysqlpp.dll` / `mysqlpp_d.dll` will later have to be copied into the directory where the server is executed
+
+## Continue
+With all the above set up you can now proceed to [build the server sources](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server).
