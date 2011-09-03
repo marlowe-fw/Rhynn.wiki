@@ -60,8 +60,24 @@ This is the low-level server core which lays the foundation for the FWServer sou
 ## Building sources under Rhynn/server/MinServer/FWUtil
 Utilities.
 
-* Add Project / C++ / Win32 Console App / FWUtil / Static Library / No Precompiled header
+* Add Project to solution / C++ / Win32 Console App / FWUtil / Static Library / No Precompiled header
 * Add files under `Rhynn/server/MinServer/FWUtil`
 * Build Debug and Release configuration
 
-...
+## Building sources under Rhynn/server/MinServer/FWWorld
+Game entity definitions.
+
+### Project and Files
+* Add Project to solution / C++ / Win32 Console App / FWWorld / Static Library / No Precompiled header
+* Add files under `Rhynn/server/MinServer/FWWorld`
+
+### Project Settings
+
+* Properties, All Configurations:
+* Common Properties / Framework and References: Reference the FWUtil project
+* Configuration Properties / C++ / General / Additional Include Directories add these entries:
++ %BOOSTDIR%
++ %MYSQLPPDIR%\lib
++ %MYSQLDIR%\include
++ %MINSERVER_BASE%\FWUtil
+* Build Debug and Release configuration
