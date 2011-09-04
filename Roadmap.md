@@ -6,4 +6,13 @@
 
 ## Bots
 
+## Dialogs
+
 ## Quests
+
+## Friend List
+
+## Trading
+
+## Clans
+
