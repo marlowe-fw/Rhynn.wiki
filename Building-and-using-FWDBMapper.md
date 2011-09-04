@@ -1,0 +1,44 @@
+This guide uses Windows and Visual Studio 2010 as the example platform. The MessageGenerator should build equally well on other platforms.
+
+Before you start, [make sure you have properly set up Qt on your system](https://github.com/marlowe-fw/Rhynn/wiki/Setting-up-Qt). Note: You do not need the QMYSQL module for the FWDBMapper.
+
+## Create and Configure the Project
+
+* Add Project to the MinServer Solution / C++ / Win32 / FWDBMapper / Console Application / Empty Project
+* Add the files under Rhynn/server/MinServer/FWDBMapper
+* I recommend you replicate the folder structure in the project tree (sub-folder UI etc.)
+* Right-click / Properties 
+* Under "Common properties" reference the FWUtil project
+* Select "All Configurations" and adjust:
+ * Configuration Properties / C/C++ / General / Additional Include Directories - add: `%QTDIR%\include;%BOOSTDIR%;%MYSQLDIR%\include;%MYSQLPPDIR%\lib;%MINSERVER_BASE%\FWUtil;`
+ * Configuration Properties / C/C++ / General / Preprocessor - add: `QT_GUI_LIB;`
+ * Configuration Properties / Linker / General / Additional Library Directories - add: `%QTDIR%\lib`;%MYSQLPPDIR%\mysql++\vc2008\release;$(MYSQLDIR)\lib`
+ * For the debug configuration reference the mysql++ debug directory
+ * Configuration Properties / Linker / General / Input - add: `mysqlpp_d.lib;libmysql.lib;qtmain.lib;QtCore4.lib;QtGui4.lib;`
+ * for the debug version, reference `qtmaind.lib` instead of `qtmain.lib`
+
+## Add Qt Buildrules
+In the sources you will find buildruiles for Qt which simplify the compile process for Qt applications under Visual Studio 2010: See Rhynn/server/MinServer/qt_buildrules. Add them as follows:
+
+* Righ-Click Project / Build Customizations … / Find Existing …
+* add `buildrule_qt_ui.target` from Rhynn/server/MinServer/qt_buildrules (if not yet present)
+* add `buildrule_qt_qrc.target` from Rhynn/server/MinServer/qt_buildrules (if not yet present)
+* Be sure to check the checkbox on both rules to activate them for the project.
+
+For all header files in the project which define the Q_OBJECT macro (all .h files whose names do not start with `ui_`), add a custom compilation step as follows: Hold CTRL and click all of the header files to select them all at the same time. Then proceed as follows:
+
+* Right-click on any of the selected files, select "Properties"
+* Select "All Configurations"
+* Under "General" adjust Item Type to "Custom Build Tool"
+* Click "Apply"
+* On the left you should now see a new entry “Custom Build Tool“, click on this entry and edit as follows:
+ * Command Line: `$(QTDIR)\bin\moc.exe "%(FullPath)" -o "%(RootDir)%(Directory)moc_%(Filename).cpp"`
+ * Description: `Compiling %(Filename)%(Extension) using MOC`
+ * Outputs `%(RootDir)%(Directory)moc_%(Filename).cpp`
+
+For details on this, see also  
+http://truth2.wordpress.com/2010/09/04/custom-build-rules-for-qt-under-visual-studio-2010/  
+http://truth2.wordpress.com/2008/11/19/qt-visual-studio-setup-and-basic-project/
+
+You can now build the project, release and debug.
+
