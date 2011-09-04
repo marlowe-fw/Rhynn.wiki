@@ -13,8 +13,8 @@ The Rhynn server uses the **MySQL** database server software for storage.
 ## The Server
 * [Building the Server](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server:-Required-Third-Party-Components)
 * [Running the Server](https://github.com/marlowe-fw/Rhynn/wiki/Running-the-Server) 
-* [Building and Using the MessageGenerator]() (todo)
-* [Building and Using the DBMapper]() (todo)
+* [Building and Using the MessageGenerator](https://github.com/marlowe-fw/Rhynn/wiki/Building-and-Using-the-MessageGenerator)
+* [Building and Using the DBMapper](https://github.com/marlowe-fw/Rhynn/wiki/Building-and-using-FWDBMapper)
 
 ## The Client
 * [Building the Client](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Client)
