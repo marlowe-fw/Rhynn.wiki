@@ -40,5 +40,9 @@ For details on this, see also
 http://truth2.wordpress.com/2010/09/04/custom-build-rules-for-qt-under-visual-studio-2010/  
 http://truth2.wordpress.com/2008/11/19/qt-visual-studio-setup-and-basic-project/
 
-You can now build the project, release and debug.
+You can now build the project, release and debug. You should get Linker errors, read on below.
+
+## Add moc_* and ui_* files to the project
+The build rules we have set up above make sure that required Qt meta files are automatically built. However, you will need to add those generated files to the project after the first successful build. Add all files which have been newly created (they start with moc_ and ui_) to the project. Make sure to look in sub-folders for those files, too. Once added to the project, all should build and link fine.
+
 
