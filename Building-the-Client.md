@@ -103,6 +103,7 @@ The Default Configuration is the one optimized for Nokia. When compiling it you 
  * `WebEmulator`
 
 **Build FWClient**
+
 * Activate the `SonyEricssonWTK2_0MIDP2_0` configuration, this the configuration used for most mobile phones except Nokia. You activate it on the top drop-down or select it under Properties / Project Configuration.
 * Right-click on FWClient, click on "Build", that's it, the compiled .jad / .jar will be under Rhynn/client/FWClient/dist.
 
