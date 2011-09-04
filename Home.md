@@ -2,6 +2,8 @@
 Rhynn is an open-source mobile MMORPG. Find out more about the game on www.rhynn.com.
 This wiki is aimed at giving you all the information you need to get started with Rhynn development.
 
+_Notes on architecture and software design as well as suggested roadmap will be posted here when complete._
+
 ## Rhynn Components
 Rhynn has two main components: The **client** and the **server**.  
 
