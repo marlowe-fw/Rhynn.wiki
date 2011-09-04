@@ -1,5 +1,7 @@
 This guide uses Windows and Visual Studio 2010 as the example platform. The MessageGenerator should build equally well on other platforms.
 
+Before you start, [make sure you have properly set up Qt on your system](https://github.com/marlowe-fw/Rhynn/wiki/Setting-up-Qt).
+
 ## Create and Configure the Project
 
 * Add Project to the MinServer Solution / C++ / Win32 / MessageGenerator / Console Application / Empty Project
