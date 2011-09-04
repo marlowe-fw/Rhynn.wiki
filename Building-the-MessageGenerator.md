@@ -42,6 +42,8 @@ http://truth2.wordpress.com/2008/11/19/qt-visual-studio-setup-and-basic-project/
 Copy Rhynn/server/MinServer/FWMessageGenerator/database.config.default to database.config. Edit it to contain your username and password for the MySQL database (schema fws_messages) in the form `username:password`. Note that the file needs to be present in the same folder where the MessageGenerator is executed.  
 If you run it from the IDE you do not need to copy the file elsewhere for now.
 
-You can now build the project, release and debug.
+You can now build the project, release and debug. You should get Linker errors, read on below.
 
+**Add moc_* and ui_* files to the project**
+The build rules we have set up above make sure that required Qt meta files are automatically built. However, you will need to add those generated files to the project after the first successful build. Add all files which have been newly created (they start with moc_ and ui_) to the project. Make sure to look in sub-folders for those files, too. Once added to the project, all should build and link fine.
 
