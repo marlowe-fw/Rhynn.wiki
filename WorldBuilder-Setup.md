@@ -4,7 +4,7 @@ The WorldBuilder is Rhynn's "Level Editor". It is web-based, meaning it runs in 
 * [Apache Server Software](http://httpd.apache.org/) (only required for WorldBuilder)
 * [PHP](http://www.php.net) (only required for WorldBuilder)
 
-For setting up Apache and PHP, see any of the many tutorials out there.
+For setting up Apache and PHP, see any of the many tutorials out there. Make sure you install PHP with MySQL support.
 
 ## WorldBuilder Configuration
 Adjust worldbuilder/modules/DBC.php: Inside function `connect()` replace the db username and password with your MySQL credentials (access to the fw_core tables).
