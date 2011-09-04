@@ -2,8 +2,6 @@
 Rhynn is an open-source mobile MMORPG. Find out more about the game on www.rhynn.com.
 This wiki is aimed at giving you all the information you need to get started with Rhynn development.
 
-_Notes on architecture and software design as well as suggested roadmap will be posted here when complete._
-
 ## Rhynn Components
 Rhynn has two main components: The **client** and the **server**.  
 
@@ -11,6 +9,8 @@ For game content administration there is an additional component named the **Wor
 Additional tools help with the development of the server itself: The **MessageGenerator** for creating and adjusting messages which are exchanged by the server and the client and also the **DBMapper** which can map database tables to c++ classes.
 
 The Rhynn server uses the **MySQL** database server software for storage.  
+
+I suggest you take the time to build the sources by following the guides below. As far as development is concerned I am going to post a roadmap document and might outline the architecture in more detail, for the moment you might want to read [where to start](https://github.com/marlowe-fw/Rhynn/wiki/Development:-Where-to-Start).
 
 ## The Server
 * [Building the Server](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server:-Required-Third-Party-Components)
