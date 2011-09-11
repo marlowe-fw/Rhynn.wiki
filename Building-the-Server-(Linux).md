@@ -222,7 +222,7 @@ If your files seem fine however, you can move on with the database and server co
 
 ## Troubleshooting: Paths and Files
 
-If you get problems I recommend commenting out all the parts of the lua file which are not part of the project which gives you problems. Comments in lua are made using --\[\[ and  --\]\], respectively. E.g. if you are getting compile problems for the FWWorld project, comment all projects out, except for the FWWorld project. This will help you narrow down the problems.
+If you get problems I recommend commenting out all the parts of the lua file which are not part of the project which gives you problems. Comments in lua are made using [multi-line Lua comments](http://www.lua.org/pil/1.3.html). E.g. if you are getting compile problems for the FWWorld project, comment all projects out, except for the FWWorld project. This will help you narrow down the problems.
 
 Also, if you get linker errors use ldd to check if linker dependencies could not be resolved. E.g. run `ldd librhynn-fwworld.so` to see if any dependencies cannot be found.
 
