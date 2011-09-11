@@ -9,7 +9,7 @@ In order to compile some parts of the server, you will need to have these tools 
 ### MySQL Community Server and Development Files
 
 Download MySQL Community Server: http://dev.mysql.com/downloads/mysql/  
-If not already present on your system, install MySQL Community Server with default settings or as you see fit. When you install make sure you install MySQL with include files and libraries when asked. You should be given the option to include them during installation. 
+If not already present on your system, install MySQL Community Server with default settings or as you see fit. Make sure you install the MySQL dev files/package with include files and libraries.
 Create an environment variable which points to the MySQL top level directory, e.g. `MYSQLDIR` which contains the `include` and `lib` directories.
 
 Later you are going to reference:
