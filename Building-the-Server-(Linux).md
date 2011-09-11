@@ -25,147 +25,145 @@ I use Premake to build makefiles on Linux systems. If you want to use your favor
 * Get premake from http://industriousone.com/premake/download
 * Unpack it to a directory of your choice, I will refer to this directory as PREMAKE-DIR.
 
-## The server sources come with the following Lua configuration script for premake (under Rhynn/server/MinServer):
+## The server sources come with the a Lua configuration script for premake (see `Rhynn/server/MinServer/premake4.lua`):
 
-`
-solution "FWServer"	
-	language "C++"	
-	configurations {"Release","Debug"}
-	linkoptions {"-lrt"}
+	solution "FWServer"	
+		language "C++"	
+		configurations {"Release","Debug"}
+		linkoptions {"-lrt"}
 
 	
-	flags {"ExtraWarnings"}
+		flags {"ExtraWarnings"}
 
-	configuration "Release"
-		flags {"OptimizeSpeed"}
+		configuration "Release"
+			flags {"OptimizeSpeed"}
 
-	configuration "Debug"
-		defines {"_DEBUG","DEBUG"}
-		flags {"Symbols"}		
+		configuration "Debug"
+			defines {"_DEBUG","DEBUG"}
+			flags {"Symbols"}		
 
 
 						
-	project "MinServer"	
-		location "./MinServer"
-		kind "SharedLib"
-		targetname "rhynn-minserver"		
-		files {
-			"./MinServer/**.h","./MinServer/**.cpp"
-		}
-		postbuildcommands {"cp -f ../librhynn-minserver.so /usr/lib"}
+		project "MinServer"	
+			location "./MinServer"
+			kind "SharedLib"
+			targetname "rhynn-minserver"		
+			files {
+				"./MinServer/**.h","./MinServer/**.cpp"
+			}
+			postbuildcommands {"cp -f ../librhynn-minserver.so /usr/lib"}
 
 
-	project "FWUtil"	
-		location "./FWUtil"
-		kind "SharedLib"
-		targetname "rhynn-fwutil"		
-		files {
-			"./FWUtil/**.h","./FWUtil/**.cpp"
-		}
-		postbuildcommands {"cp -f ../librhynn-fwutil.so /usr/lib"}
+		project "FWUtil"	
+			location "./FWUtil"
+			kind "SharedLib"
+			targetname "rhynn-fwutil"		
+			files {
+				"./FWUtil/**.h","./FWUtil/**.cpp"
+			}
+			postbuildcommands {"cp -f ../librhynn-fwutil.so /usr/lib"}
 
-	project "FWWorld"
-		location "./FWWorld"	
-		kind "SharedLib"
-		targetname "rhynn-fwworld"		
-		includedirs {
-			"./FWUtil",
-			"/usr/include/mysql",
-			"/usr/local/include/mysql++",
-			"/usr/local/include"
-		}
-		libdirs {
-			"/usr/local/lib"
-		}
-		links {
-			"FWUtil",
-			"mysqlpp",			
-			"mysqlclient",
-			"boost_regex"
-		}
-		files {
-			"./FWWorld/**.h","./FWWorld/**.cpp"
-		}	
-		postbuildcommands {"cp -f ../librhynn-fwworld.so /usr/lib"}
+		project "FWWorld"
+			location "./FWWorld"	
+			kind "SharedLib"
+			targetname "rhynn-fwworld"		
+			includedirs {
+				"./FWUtil",
+				"/usr/include/mysql",
+				"/usr/local/include/mysql++",
+				"/usr/local/include"
+			}
+			libdirs {
+				"/usr/local/lib"
+			}
+			links {
+				"FWUtil",
+				"mysqlpp",			
+				"mysqlclient",
+				"boost_regex"
+			}
+			files {
+				"./FWWorld/**.h","./FWWorld/**.cpp"
+			}	
+			postbuildcommands {"cp -f ../librhynn-fwworld.so /usr/lib"}
 
 
-	project "FWServer"
-		kind "SharedLib"
-		location "./FWWServer"
-		targetname "rhynn-fwserver"		
-		includedirs { 
-			"./MinServer",
-			"./FWUtil",
-			"./FWWorld",
-			"/usr/include/mysql",
-			"/usr/local/include/mysql++",
-			"/usr/local/include"
-		}
-		libdirs {
-			"/usr/local/lib"
-		}
-		links {
-			"MinServer",			
-			"FWUtil",
-			"FWWorld",
-			"mysqlclient",	
-			"mysqlpp",			
-			"boost_regex"
-		}
-		files {
-			"./FWServer/**.h","./FWServer/**.cpp"
-		}
-		postbuildcommands {"cp -f ../librhynn-fwserver.so /usr/lib"}
+		project "FWServer"
+			kind "SharedLib"
+			location "./FWWServer"
+			targetname "rhynn-fwserver"		
+			includedirs { 
+				"./MinServer",
+				"./FWUtil",
+				"./FWWorld",
+				"/usr/include/mysql",
+				"/usr/local/include/mysql++",
+				"/usr/local/include"
+			}
+			libdirs {
+				"/usr/local/lib"
+			}
+			links {
+				"MinServer",			
+				"FWUtil",
+				"FWWorld",
+				"mysqlclient",	
+				"mysqlpp",			
+				"boost_regex"
+			}
+			files {
+				"./FWServer/**.h","./FWServer/**.cpp"
+			}
+			postbuildcommands {"cp -f ../librhynn-fwserver.so /usr/lib"}
 
-	project "FWServerLauncher"	
-		kind "ConsoleApp"
-		location "./FWServerLauncher"
-		targetdir "."
-		targetname "ServerStart"
-		includedirs { 
-			"./FWUtil",
-			"./MinServer",
-			"./FWWorld",
-			"./FWServer",
-			"/usr/include/mysql",
-			"/usr/local/include/mysql++",
-			"/usr/local/include"
-		}
-		libdirs {
-			"/usr/local/lib"
-		}
-		links {
-			"MinServer",			
-			"FWUtil",
-			"FWWorld",
-			"FWServer",
-			"mysqlclient",			
-			"mysqlpp",			
-			"boost_regex"
-		}
-		files {
-			"./FWServerLauncher/**.h","./FWServerLauncher/**.cpp"
-		}
+		project "FWServerLauncher"	
+			kind "ConsoleApp"
+			location "./FWServerLauncher"
+			targetdir "."
+			targetname "ServerStart"
+			includedirs { 
+				"./FWUtil",
+				"./MinServer",
+				"./FWWorld",
+				"./FWServer",
+				"/usr/include/mysql",
+				"/usr/local/include/mysql++",
+				"/usr/local/include"
+			}
+			libdirs {
+				"/usr/local/lib"
+			}
+			links {
+				"MinServer",			
+				"FWUtil",
+				"FWWorld",
+				"FWServer",
+				"mysqlclient",			
+				"mysqlpp",			
+				"boost_regex"
+			}
+			files {
+				"./FWServerLauncher/**.h","./FWServerLauncher/**.cpp"
+			}
 		
 	
-	project "FWShutdown"
-		kind "ConsoleApp"
-		location "./FWShutdown"	
-		targetdir "."
-		targetname "ServerStop"
-		includedirs {
-			"./MinServer"
-		}
-		libdirs {
-			"/usr/local/lib"
-		}
-		links {
-			"MinServer",
-		}
-		files {
-			"./FWShutdown/**.h","./FWShutdown/**.cpp"
-		}
-`
+		project "FWShutdown"
+			kind "ConsoleApp"
+			location "./FWShutdown"	
+			targetdir "."
+			targetname "ServerStop"
+			includedirs {
+				"./MinServer"
+			}
+			libdirs {
+				"/usr/local/lib"
+			}
+			links {
+				"MinServer",
+			}
+			files {
+				"./FWShutdown/**.h","./FWShutdown/**.cpp"
+			}
 
 ## Continue
 That's it for building the server. Next step is to [configure and run the server](https://github.com/marlowe-fw/Rhynn/wiki/Running-the-Server).
