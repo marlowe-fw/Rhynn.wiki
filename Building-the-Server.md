@@ -1,8 +1,7 @@
 The server sources depend on some third-party libraries. When running the server, you will also need to have the MySQL Community Server installed. Before you proceed with compiling the server make sure you have the libraries set up as mentioned in the [Third-Party Components Setup Guide](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server:-Required-Third-Party-Components).
 
 ## Platforms and IDEs
-The instructions mentioned here use Windows conventions in some places because Visual Studio is used as an example IDE. Why? I think Visual Studio is both popular and one of the best development tools out there and I had to decide on one for the documentation. This guide assumes Visual Studio 2010 which you can get for free in a light version but should work very similar with older versions.  
-The server sources should build on Unix-based systems without changes, the build process is pretty much identical. Note however that although development of the server can be done on other systems like Windows, the target environment for the production server is Linux (you can guess why).
+These instructions are for Windows, find a Linux guide here: [Building the Server (Linux)](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server (Linux\):-Required-Third-Party-Components)
 
 ## Get the sources
 `git clone git://github.com/marlowe-fw/Rhynn.git`
