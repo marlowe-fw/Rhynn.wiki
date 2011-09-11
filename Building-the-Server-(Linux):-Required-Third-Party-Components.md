@@ -1,6 +1,6 @@
 If you have already set up the third-party components on your system, read how to [build the server sources](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server-(Linux\)).
 
-**Note: Paths given here reflect Ubuntu conventions but should be identical on most other Linux flavors.**
+**Note: Paths given here reflect Ubuntu conventions but should be identical on most other Linux flavors. If you have problems getting any of the third party components installed, refer to the documentation of the corresponding tool / library.**
 
 In order to compile some parts of the server, you will need to have these tools and libraries on your system:
 
@@ -30,7 +30,7 @@ Here is how to build manually:
 * Go to the mysql++ top-level directory and build via:
  * `./configure`
  * `make`
- * `su`
+ * `./su`
  * `make install`
 * this will install to /usr/local/lib and /usr/local/include/mysql++
 
@@ -59,4 +59,4 @@ Later you are going to reference:
 
 
 ## Continue
-With all the above set up you can now proceed to [build the server sources](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server).
+With all the above set up you can now proceed to [build the server sources](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server (Linux\)).
