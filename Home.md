@@ -13,7 +13,8 @@ The Rhynn server uses the **MySQL** database server software for storage.
 I suggest you take the time to build the sources by following the guides below. As far as development is concerned I am going to post a roadmap document and might outline the architecture in more detail, for the moment you might want to read [where to start](https://github.com/marlowe-fw/Rhynn/wiki/Development:-Where-to-Start).
 
 ## The Server
-* [Building the Server](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server:-Required-Third-Party-Components)
+* [Building the Server (Linux)](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server (Linux\):-Required-Third-Party-Components)
+* [Building the Server (Windows)](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server (Windows\):-Required-Third-Party-Components)
 * [Running the Server](https://github.com/marlowe-fw/Rhynn/wiki/Running-the-Server) 
 * [Building the MessageGenerator](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-MessageGenerator)
 * [Building FWDBMapper](https://github.com/marlowe-fw/Rhynn/wiki/Building-FWDBMapper)
