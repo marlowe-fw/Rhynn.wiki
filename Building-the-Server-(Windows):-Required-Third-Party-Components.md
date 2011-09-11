@@ -1,4 +1,4 @@
-Note: This guide uses windows conventions (e.g. .lib and .dll for library files) in some places but the process should be pretty much identical on other systems.
+If you are on Linux, see * [Building the Server (Linux)](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server (Linux\):-Required-Third-Party-Components)
 
 If you have already set up the third-party components on your system, read how to [build the server sources](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server).
 
