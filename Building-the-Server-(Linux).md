@@ -194,7 +194,7 @@ You might get compile errors after above invoking make. These errors are usually
 
 ## Build output
 
-If all goes as planned this will generated the following libraries:
+If all goes as planned make will generate the following libraries:
 
 * librhynn-minserver.so
 * librhynn-fwutil.so
@@ -203,7 +203,7 @@ If all goes as planned this will generated the following libraries:
 
 You find these libs under Rhynn/server/MinServer once make has finished. They will also be copied (overwritten) to /usr/lib during the build as defined in the premake4.lua script.
 
-Also, two executables will be generated:
+Also, two executables will be generated in the same folder:
 
 * ServerStart
 * ServerStop
@@ -218,7 +218,7 @@ You can guess what they do.
 
 If your executables throw linker errors this is probably due to incorrect paths in the premake4.lua file, see section below. You can use `ldd ServerStart` to see which libraries are referenced and if any of them cannot be found. If so, check the next section.
 
-If your files seem fine however, you can move on with the database and server configuration.
+If your files seem fine however, you can move on with the [database and server configuration](https://github.com/marlowe-fw/Rhynn/wiki/Running-the-Server).
 
 ## Troubleshooting: Paths and Files
 
@@ -226,9 +226,9 @@ If you get problems I recommend commenting out all the parts of the lua file whi
 
 Also, if you get linker errors use ldd to check if linker dependencies could not be resolved. E.g. run `ldd librhynn-fwworld.so` to see if any dependencies cannot be found.
 
-Whenever you make changes to premake4.lua, you will have to run premake4 gmake again (this will update your makefiles) before invoking make.
+**Whenever you make changes to premake4.lua, you will have to run premake4 gmake again (this will update your makefiles) before invoking make.**
 
-For the project which gives you problems, check in the lua script if any of the directories mentioned below are set to the correct values, adapt whenever these paths are incorrect on your system.
+For the project which gives you problems, check in the lua script if any of the directories mentioned are set to the correct values, adapt whenever these paths are incorrect on your system. Here is the list of the directories in the lua file:
 
 * includedirs
  * `/usr/include/mysql`: The include files for MySQL (mysql.h etc.)
