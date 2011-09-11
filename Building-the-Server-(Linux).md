@@ -77,7 +77,6 @@ The server sources come with the a Lua configuration script for premake, `Rhynn/
 				"./FWUtil",
 				"/usr/include/mysql",
 				"/usr/local/include/mysql++",
-				"/usr/local/include"
 			}
 			libdirs {
 				"/usr/local/lib"
@@ -223,7 +222,7 @@ If your files seem fine however, you can move on with the database and server co
 
 ## Troubleshooting: Paths and Files
 
-If you get problems I recommend commenting out all the parts of the lua file which are not part of the project which gives you problems. Comments in lua are made using `--\[\[` and  `--\]\]`, respectively. E.g. if you are getting compile problems for the FWWorld project, comment all projects out, except for the FWWorld project. This will help you narrow down the problems.
+If you get problems I recommend commenting out all the parts of the lua file which are not part of the project which gives you problems. Comments in lua are made using --\[\[ and  --\]\], respectively. E.g. if you are getting compile problems for the FWWorld project, comment all projects out, except for the FWWorld project. This will help you narrow down the problems.
 
 Also, if you get linker errors use ldd to check if linker dependencies could not be resolved. E.g. run `ldd librhynn-fwworld.so` to see if any dependencies cannot be found.
 
