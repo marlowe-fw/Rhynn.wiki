@@ -155,6 +155,10 @@ Screenshot3: Message properties
 
 The description gives you a high-level overview of what this message is about.
 
+* Changing order of fields
+* Renaming fields
+* Adding / removing fields
+
 ## Walkthrough: Adding a Message to Add Attribute Points
 
 
