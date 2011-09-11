@@ -181,7 +181,7 @@ is located
 
 Where PREMAKE-DIR is the path to the premake executable, mentioned above. This should generate the master makefile under /Rhynn/server/MinServer and the makefiles for the sub-projects in the corresponding folders (MinServer, FWUtil, FWWorld, FWServer, FWServerLauncher, FWShutdown).
 
-*Remember:* Whenever you make changes to premake4.lua, you will have to run premake4 gmake again (this will update your makefiles) before invoking make.
+**Remember: Whenever you make changes to premake4.lua, you will have to run premake4 gmake again (this will update your makefiles) before invoking make.**
 
 ## Building From the Generated Makefile
 
