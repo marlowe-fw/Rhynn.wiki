@@ -141,6 +141,9 @@ The message object is passed in as a parameter of type MsgGamePing. The MsgGameP
 
 	#endif
  
+This class converts the bytes which were read from the network and populates them in fields as defined for the message.
+I wrote none of this code. The MessageGenerator did it for me. I could put custom code into the custom code regions indicated by the comments starting with %%GENERATOR. Those code blocks will be preserved when the messages are re-generated. In most cases there is no need for any such custom code.
+
 
 ## Message Details and Fields
 
