@@ -1,4 +1,4 @@
-The server sources depend on some third-party libraries. When running the server, you will also need to have the MySQL Community Server installed. **Before you proceed with compiling the server make sure you have the libraries set up as mentioned in the [Third-Party Components Setup Guide](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server:-Required-Third-Party-Components (linux\))**.
+The server sources depend on some third-party libraries. When running the server, you will also need to have the MySQL Community Server installed. **Before you proceed with compiling the server make sure you have the libraries set up as mentioned in the [Third-Party Components Setup Guide](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server:-Required-Third-Party-Components (Linux\))**.
 
 ## Platform
 The instructions mentioned here use Linux there is also a separate Windows guide available in the wiki, see the wiki start page.
