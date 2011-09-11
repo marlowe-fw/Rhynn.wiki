@@ -1,6 +1,6 @@
 If you have already set up the third-party components on your system, read how to [build the server sources](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server-(Linux\)).
 
-**Note: Paths given here reflect Ubuntu conventions but should be identical on most other Linux flavors. If you have problems getting any of the third party components installed, refer to the documentation of the corresponding tool / library.**
+**Note:** Paths given here reflect Ubuntu conventions but should be identical on most other Linux flavors. If you have problems getting any of the third party components installed, refer to the documentation of the corresponding tool / library.**
 
 In order to compile some parts of the server, you will need to have these tools and libraries on your system:
 
