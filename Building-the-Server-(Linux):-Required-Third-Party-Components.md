@@ -1,5 +1,7 @@
 If you have already set up the third-party components on your system, read how to [build the server sources](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server-(Linux\)).
 
+**Note: Paths given here reflect Ubuntu conventions but should be identical on most other Linux flavors.**
+
 In order to compile some parts of the server, you will need to have these tools and libraries on your system:
 
 * [MySQL](http://www.mysql.com): Database Server for storing all Rhynn data
@@ -20,44 +22,24 @@ Later you are going to reference:
 C++ wrapper for the MySQL C API
 
 Download: http://tangentsoft.net/mysql++/
-Unless you find a pre-built version for your system you will have to download the library sources and build those.
-The following guide explains how to compile the library files using Visual Studio on Windows, the process is very similar on other systems.
+Unless you find a pre-built version for your system you will have to download the library sources and build those. For Ubuntu you can find pre-packaged versions in the packager manager.
+
+Here is how to build manually:
 
 * Unpack the downloaded archive
-* create an environment variable named e.g. `MYSQLPPDIR` which points to the mysql++ top level directory
-* In Visual Studio open the Visual Studio 2008 Solution and convert to 2010 format if you use VS 2010 (you should be prompted)
-* Open the **mysqlpp** project
-* Adjust the properties (right-click on project, select properties) for both release and debug configuration as follows:
-* Under C++: Additional Include Directories: `%MYSQLPPDIR%\include`
-* Under Linker: Additional Library Directories: `%MYSQLPPDIR%\lib`
+* Go to the mysql++ top-level directory and build via:
+ * `./configure`
+ * `make`
+ * `su`
+ * `make install`
+* this will install to /usr/local/lib and /usr/local/include/mysql++
 
-Build the project, output libraries will be at `%MYSQLPPDIR%\vc2008\Release`, and `%MYSQLPPDIR%\vc2008\Debug`, respectively.
-
-
-    Under Ubuntu and others, install via package manager
-    Build manually:
-	    When using 3.1.0, see compile problem:
-		http://gna.org/bugs/?16372
-		Add #include <string.h> at the beginning of file ssx/genv2.cpp.
-
-    MySQL++ uses GNU autoconf, so you can build it with the standard
-    commands:
-
-    $ ./configure
-    $ make
-    $ su
-    # make install
-
-will install to /usr/local
-
-
-
+When using 3.1.0, you might get a **compile problem** with ssx/genv2.cpp. To fix this, add `#include <string.h>` at the beginning of file ssx/genv2.cpp, see also http://gna.org/bugs/?16372
+		
 Later you are going to reference:
 
-* Lib: `mysqlpp.lib` or `mysqlpp_d.lib` (debug version)
-* Lib Dir: `%MYSQLPPDIR%\vc2008\Release` or `%MYSQLPPDIR%\vc2008\Debug`
-* Incldue Dir: `%MYSQLPPDIR%\lib`
-* `mysqlpp.dll` / `mysqlpp_d.dll` will later have to be copied into the directory where the server is executed
+* Lib: `libmysqlpp.so` under `/usr/local/lib`
+* Include files under `/usr/local/include/mysql++`
 
 ### Boost Setup
 Most boost functionality resides in header files. However some modules need to be built before use. The server makes use of the regex module which requires building.
@@ -72,10 +54,8 @@ Download: http://sourceforge.net/projects/boost/files/boost
 
 Later you are going to reference:
 
-* Lib: `libboost_regex-vc100-mt-x_xx.lib`
-* Lib Dir: `BOOSTDIR/stage/lib`
-* Include Dir: `BOOSTDIR`
-
+* Lib: `libboost_regex.so` under `under /usr/local/lib` unless you changed the destination)
+* Include files: under `/usr/local/include/boost` unless you changed the destination)
 
 
 ## Continue
