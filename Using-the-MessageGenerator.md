@@ -28,9 +28,8 @@ Screenshot 2: Ping message in list
 Note how messages are divided into modules which correspond to the actual module (game logic) source files in the FWServer sources. The symbolic id is a numeric value which uniquely identifies the message. This id is used by server and client. The id is chosen manually in ascending order, roughly chronological (login request comes before login response, comes before playfield request etc.) but still arbitrary.  
 The yes / no flag under in the handler column indicates whether this message has a handler. This means a handler on the server. Thus, if this flag is set to yes, this is a message which is meant to be received by the server, or, in other words, sent by the client to the server (client-originated, co).
 
-Take as an example the ping message, id 1024 (see screenshot). The module is "Generic", the symbolic name is "game_ping", and handler is set to "yes". That means the handler was generated in Rhynn/server/FWServer/ModuleGeneric.cpp.
+Take as an example the ping message, id 1024 (see screenshot). The module is "Generic", the symbolic name is "game_ping", and handler is set to "yes". That means the handler was generated in Rhynn/server/FWServer/ModuleGeneric.cpp. The name of the function is derived from the symbolic name, making it camel case at the underscore-boundaries, and the static prefix "handleMessage" - thus "game_ping" becomes "handleMessageGamePing" in ModuleGeneric.cpp:
 
-Here is the implementation:
 
 	/**
 	* Client ping to server (co).
@@ -150,10 +149,19 @@ I wrote none of this code. The MessageGenerator did it for me. I could put custo
 ## Message Details and Fields
 
 Clicking on each of the messages in list will show the details for that message on the right under "Message Properties". 
+If you click on message with id 2740 for instance (game_character_chat_all_request) you will see the following properties:
 
-Screenshot3: Message properties
+Screenshot4: Chat Message props
 
-The description gives you a high-level overview of what this message is about. 
+The description gives you a high-level overview of what this message is about. I also added the note "co" (client-originated) and "so" (server-originated) to indicate which way the message is sent. In this case it's a client message which goes to the server, so it says "(co)". The message obviously is sent by the client whenever you open the public chat window, type a message and send it (see the "sendTalkToAll" method and its use in FantasyWorldsGame.java on the client).  
+You'll note that four fields are entered into the MessageGenerator for this chat request message. The first is the message length, then comes the unique id of the message (2740), and then the actual data, namely the length of the chat message and the chat message itself.
+
+Note:
+We could save the chat message length here (since we have the the total message length) but since we use generated messages the convention is to always prefix a string field with a 1 byte field for the length. This makes it the same process for all messages without adding extra code. And besides, 1 byte is not that much considering that the chat message itself is many times that size.
+
+
+
+
 
 * Changing order of fields
 * Renaming fields
