@@ -149,11 +149,11 @@ I wrote none of this code. The MessageGenerator did it for me. I could put custo
 
 ## Message Details and Fields
 
-Clicking on each of the messages will show the details for that message on the right under "Message Properties". 
+Clicking on each of the messages in list will show the details for that message on the right under "Message Properties". 
 
 Screenshot3: Message properties
 
-The description gives you a high-level overview of what this message is about.
+The description gives you a high-level overview of what this message is about. 
 
 * Changing order of fields
 * Renaming fields
