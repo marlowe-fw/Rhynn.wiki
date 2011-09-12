@@ -154,20 +154,21 @@ If you click on message with id 2740 for instance (game_character_chat_all_reque
 Screenshot4: Chat Message props
 
 The description gives you a high-level overview of what this message is about. I also added the note "co" (client-originated) and "so" (server-originated) to indicate which way the message is sent. In this case it's a client message which goes to the server, so it says "(co)". The message obviously is sent by the client whenever you open the public chat window, type a message and send it (see the "sendTalkToAll" method and its use in FantasyWorldsGame.java on the client).  
-You'll note that four fields are entered into the MessageGenerator for this chat request message. The first is the message length, then comes the unique id of the message (2740), and then the actual data, namely the length of the chat message and the chat message itself.
+
+You'll note that four fields are entered into the MessageGenerator for this chat request message. The first is the message length, then comes the unique id of the message (2740), and then the actual data, namely the length of the chat message and the chat message itself. Now have a look at the length and max length fields. The ength field is 1 byte long, the msgId 3 bytes, the chatMsgLength is 1 byte and ... chatMsg is 0 bytes. This last field with zero bytes length merely means that length of this field is dynamic - it can vary. This makes sense at it is a string of varying length depending on the chat message. Instead, the length is provided in the proceeding field chatMsgLength and the max. length of the field is limited at 24 bytes. When using strings, this is the pattern for all messages. Similarly, the convention for each message is to at least have the length and msgId fields present. They need to be 1 and 3 bytes long as in the chat message. The MessageGenerator will always reserve and generate the first two fields as such even if you define different names for them (stick to the names though).  
+The exception are messages which need to be longer than 255 bytes. The only example for this is currently message 1062, game_graphics_load_chunk. It sends the first byte as a padding byte containing 0 to indicate it's a long message. Then the length byte following it is 2 bytes long. Note how it says Long Message "yes" for this message in the details.
 
 Note:
-We could save the chat message length here (since we have the the total message length) but since we use generated messages the convention is to always prefix a string field with a 1 byte field for the length. This makes it the same process for all messages without adding extra code. And besides, 1 byte is not that much considering that the chat message itself is many times that size.
+We could theoretically save the chat message length because we have the the total message length. But since we use generated messages the convention is to always prefix a string field with a 1 byte field for the length. This makes it the same process for all messages without adding extra code. And besides, 1 byte is not that much considering that the chat message itself is many times that size.
 
-
-
-
+next:
+* Extra Page: Network Message Format and Conventions
 
 * Changing order of fields
 * Renaming fields
 * Adding / removing fields
 
-## Walkthrough: Adding a Message to Add Attribute Points
+## Walkthrough: Adding a Message to Add Attribute Points, client and server
 
 
 
