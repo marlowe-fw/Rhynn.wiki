@@ -183,8 +183,23 @@ Note that the Category should always be "Game" for in-game messages.
 Below the message list, click the "Add" button.  
 This will add a new entry to the list (initially at the bottom). The message properties of the newly created message show on the right. Adjust those as follows: The symbolic id should fall into the range of messages for character handling. If you look at the list, this range starts at id 2150 and ends at 2215. So a value of 2220 could be a good choice. You could also choose 2216, but if you would add another message which is closely related to the game_character_increase_vitality message, you might want to use the id for this message instead, that's why using a little offset won't hurt.  
 For the symbolic name, the convention is all lowercase with underscores as separation between full nouns. The name should have a prefix of the form `category_module`. Also, for messages which are sent from the client, asking the server to do something, those messages should have a prefix of "_request". These conventions make it quite clear what the message is about. Keeping these conventions, I named the message for our example `game_character_increase_attribute_request`. Long but clear.  
-Select Category (Game) and Module (Characters). Put "no" into long message and "yes" into generate server handler (a checkbox would be better, feel free to change the GUI accordingly). Add a description, I used: "Client requests to increase an attribute of the active character (co)."
+Select Category (Game) and Module (Characters). Put "no" into long message and "yes" into generate server handler (a checkbox would be better, feel free to change the GUI accordingly). Add a description, I used: "Client requests to increase an attribute of the active character (co)."  
+Click on "Save Changes" on the bottom. After saving the message will be sorted in the list according to the id (it does not automatically scroll it into view, which is a missing feature).
 
+### Add the basic fields
+With the message selected, click on "Add Field" on the bottom. In the row that gets added, set the name to "length". Add another field, this time change length to 3 and name to "msgId". Always add these two fields exactly like this for all messages you create. We will be adding more fields to the message later but for the moment we will focus on the remaining steps.
 
+### Generate source files
+Be sure that you have no pending changes (click "Save Changes"). Then click on "Generate Files for ALL Messages". A dialog will come up. If this is the first time you invoke this all the fields in the dialog will be blank. You will only have to fill in these values once, the application will remember it for the next time.
+
+* Message IDs: Server: The file containing a mapping from message ids to static int variables (you won't need to use those much on the server): `Rhynn/server/MinServer/FWServer/FWSMessageIDs.h`
+* Message IDs: Client/Java: The same for the client, `C:/Projects/Rhynn/client/FWClient/src/rhynn/FWGMessageIDs.java` (adjust file filter to "All files", this is a bug should be *.java by default, again feel free to fix)
+* Message Registry: File for mapping message ids to their proper handling function using function pointers: `Rhynn/server/MinServer/FWServer/FWSMessageHandlerRegistry.cpp`
+* Message classes (path): Location of the generated message class files: `Rhynn/server/MinServer/FWServer/messages`
+* Module classes (path): Location of the modules which contain the handler implementations `Rhynn/server/MinServer/FWServer`
+* Prefix for Modules: `Module`, e.g. this makes the name of the file and class for the character module be "ModuleCharacters"
+* Make sure you have write access to all the files and paths mentions and click on "Generate".
+
+to be continued..
 
 
