@@ -200,6 +200,21 @@ Be sure that you have no pending changes (click "Save Changes"). Then click on "
 * Prefix for Modules: `Module`, e.g. this makes the name of the file and class for the character module be "ModuleCharacters"
 * Make sure you have write access to all the files and paths mentions and click on "Generate".
 
-to be continued..
+Most of the code generated takes care of the message marshalling and mapping to the appropriate handler. Check out all the generated / updated files to get an idea. The only new file should be the message class `MsgGameCharacterIncreaseAttributeRequest.h`.  
+Check out ModuleCharacters.cpp. The MessageGenerator should have inserted the handler just before the `// %%GENERATOR_END%%HANDLER_IMPL%%` comment:
 
+	/**
+	 * Client requests to increase an attribute of the active character (co)..
+	 */
+	bool ModuleCharacters::handleMessageGameCharacterIncreaseAttributeRequest(FWClient* pCurClient, MsgGameCharacterIncreaseAttributeRequest& msg) {
+		//queueMessageForSending(returnMsg, pCurClient, true)
+	
+		return true;
+	}
 
+As you see, the message is passed in as a parameter. The comment reading queueMessageForSending... etc. illustrate how would send back a message to the client. You can have a look at some of the other handlers to see how they use that method.
+For now, we just want to illustrate that the message is indeed received by the server when the client sends them. Add a console output to the function:
+
+`std::cout << "received inc attr in handler" << std::endl;`
+
+Now let's make the client actually send the message. tbc..
