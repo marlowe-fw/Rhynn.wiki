@@ -161,12 +161,11 @@ The exception are messages which need to be longer than 255 bytes. The only exam
 Note:
 We could theoretically save the chat message length because we have the the total message length. But since we use generated messages the convention is to always prefix a string field with a 1 byte field for the length. This makes it the same process for all messages without adding extra code. And besides, 1 byte is not that much considering that the chat message itself is many times that size.
 
-next:
-* Extra Page: Network Message Format and Conventions
+You can change the order of the fields for a message by clicking on the small up/down arrows. The add and Remove buttons below allow you to add new fields or remove existing ones. You can rename fields and change the details at any time (except for length and msgId). In order for the changes to be applied to the source files you have to regenerate the messages.
 
-* Changing order of fields
-* Renaming fields
-* Adding / removing fields
+todo:
+
+* Extra Page: Network Message Format and Conventions
 
 ## Walkthrough: Adding a Message to Add Attribute Points, client and server
 
