@@ -167,8 +167,23 @@ todo:
 
 * Extra Page: Network Message Format and Conventions
 
-## Walkthrough: Adding a Message to Add Attribute Points, client and server
+## Walkthrough: Implementing a new Message, client and server
+At the time of this writing, there is no handling of messages for adding attribute points to attributes. This walkthrough illustrates how to 
 
+* add the message into the system
+* generate the sources for the message class, handler sceleton, and client message identifier
+* send the proper message on the client
+* add game logic on the server to actually increase the attributes
+
+### Add the Message
+Before adding the message it makes sense to think about which module this message is going to belong to. Available modules at this time are: Generic, Users, Characters, Items, Friends, Quests, Playfields, and CharacterInteraction. In our case, the message will update the character attributes. So the logical choice would be the Character module. The Character Interaction module is not a good match since this module is about two or more characters interacting (fighting, trading, chatting, etc.). The module will later determine into which Module*.cpp file the handler will be inserted.
+
+Note that the Category should always be "Game" for in-game messages.
+
+Below the message list, click the "Add" button.  
+This will add a new entry to the list (initially at the bottom). The message properties of the newly created message show on the right. Adjust those as follows: The symbolic id should fall into the range of messages for character handling. If you look at the list, this range starts at id 2150 and ends at 2215. So a value of 2220 could be a good choice. You could also choose 2216, but if you would add another message which is closely related to the game_character_increase_vitality message, you might want to use the id for this message instead, that's why using a little offset won't hurt.  
+For the symbolic name, the convention is all lowercase with underscores as separation between full nouns. The name should have a prefix of the form <category>_<module>. Also, for messages which are sent from the client, asking the server to do something, those messages should have a prefix of "_request". These conventions make it quite clear what the message is about. Keeping these conventions, I named the message for our example `game_character_increase_attribute_request`. Long but clear.  
+Select Category (Game) and Module (Characters). Put "no" into long message and "yes" into generate server handler (a checkbox would be better, feel free to change the GUI accordingly). Add a description, I used: "Client requests to increase an attribute of the active character (co)."
 
 
 
