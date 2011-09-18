@@ -242,7 +242,6 @@ Currently, the message which the server should receive will just have the length
     }
 
 That's it. Send the total message length as the first byte (index 0, total length is 4). And store the message id in the next 3 bytes following the length byte (i.e. starting at byte 1). The just call doSend. Simple.
-At this point we do not send which attribute should be increased, you will have to implement that later: Add the appropriate field which identifies the attribute in the MessageGenerator, regenerate (will only extend the message class on the server), then send the attribute index from the client to the server using that field.
 
 In order to test if this works, let's find where sendAttributeIncrease is actually called. It is called when the user presses the fire or select button while being in the `SUBSTATE_BUILDCHARACTER` state. See around lines 8600 (or search for SUBSTATE_BUILDCHARACTER). You see that there is a condition which is checked before any message is sent to the server:
 
@@ -257,4 +256,7 @@ Let's change that 3rd line to hold true in any case, so we can test it easily ev
 Build the client and run the server after you have compiled it with the added logic above. 
 You might get compile errors related to "use item". Just comment out these code bits on client and server. The reason for this is that the use item message is not part of the fws_messages but it was generated at an earlier stage for testing purposes. It should be re-added to the MessageGenerator with the exact same name when the use of item is implemented further.
 
+When you run server and client, go to the character build screen and hit fire. The message is sent and the server should print the message we added to the handler.
+
+At this point we do not send which attribute should be increased, you can implement that relatively easily: Add the appropriate field which identifies the attribute in the MessageGenerator, regenerate (will only extend the message class on the server), then send the attribute index from the client to the server using the parameter which is passed in. The server will later have to check if the client character can actually increase the attribute (levelpoints), then increase the value using the proper attribute modifier and decrease the amount of available attribute points for the character.
 
