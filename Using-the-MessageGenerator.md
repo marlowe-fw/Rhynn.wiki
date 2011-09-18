@@ -212,9 +212,49 @@ Check out ModuleCharacters.cpp. The MessageGenerator should have inserted the ha
 		return true;
 	}
 
-As you see, the message is passed in as a parameter. The comment reading queueMessageForSending... etc. illustrate how would send back a message to the client. You can have a look at some of the other handlers to see how they use that method.
+As you see, the message is passed in as a parameter. The comment reading queueMessageForSending... etc. illustrates how would send back a message to the client. You can have a look at some of the other handlers to see how they use that method.
 For now, we just want to illustrate that the message is indeed received by the server when the client sends them. Add a console output to the function:
 
 `std::cout << "received inc attr in handler" << std::endl;`
 
-Now let's make the client actually send the message. tbc..
+Now let's make the client actually send the message. Notice how FWGMessageIDs.java was amended so that it now contains a definition for `public static final int  MSGID_GAME_CHARACTER_INCREASE_ATTRIBUTE_REQUEST = 2220`.
+Inside FantasyworldsGame.java look for `sendAttributeIncrease`. This method still uses the old 1.3.7 message format:
+
+    /**
+     * Inform server that the value for an attribute should be increased.
+     */
+    private void sendAttributeIncrease(int attributeindex) {
+        buffer[0] = (byte)6;
+        buffer[1] = (byte)'f';
+        buffer[2] = (byte)'i';
+        buffer[3] = (byte)'a';
+        buffer[4] = (byte)attributeindex;
+        buffer[5] = (byte)atrCHR_Modifiers[attributeindex];
+        doSend(buffer);
+    }
+
+Currently, the message which the server should receive will just have the length (1 byte) and msgId (3 bytes) in it. Here is how we would change the method to send the message in that new formnat:
+
+    private void sendAttributeIncrease(int attributeindex) {
+        buffer[0] = (byte)4;
+        NetTools.intTo3Bytes(FWGMessageIDs.MSGID_GAME_CHARACTER_INCREASE_ATTRIBUTE_REQUEST, buffer, 1);
+        doSend(buffer);
+    }
+
+That's it. Send the total message length as the first byte (index 0, total length is 4). And store the message id in the next 3 bytes following the length byte (i.e. starting at byte 1). The just call doSend. Simple.
+At this point we do not send which attribute should be increased, you will have to implement that later: Add the appropriate field which identifies the attribute in the MessageGenerator, regenerate (will only extend the message class on the server), then send the attribute index from the client to the server using that field.
+
+In order to test if this works, let's find where sendAttributeIncrease is actually called. It is called when the user presses the fire or select button while being in the `SUBSTATE_BUILDCHARACTER` state. See around lines 8600 (or search for SUBSTATE_BUILDCHARACTER). You see that there is a condition which is checked before any message is sent to the server:
+
+                        case SUBSTATE_BUILDCHARACTER:
+                            if (gAction == FIRE || keyCode == KEY_SOFTKEY1) {  // try adding a point to an attribute
+                                if (playerObject!=null  && playerObject.levelpoints > 0) {
+
+Let's change that 3rd line to hold true in any case, so we can test it easily even if we don't have any attribute points to spend:
+
+                                if (true || (playerObject!=null  && playerObject.levelpoints > 0)) {
+
+Build the client and run the server after you have compiled it with the added logic above. 
+You might get compile errors related to "use item". Just comment out these code bits on client and server. The reason for this is that the use item message is not part of the fws_messages but it was generated at an earlier stage for testing purposes. It should be re-added to the MessageGenerator with the exact same name when the use of item is implemented further.
+
+
