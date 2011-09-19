@@ -10,7 +10,9 @@ Additional tools help with the development of the server itself: The **MessageGe
 
 The Rhynn server uses the **MySQL** database server software for storage.  
 
-I suggest you take the time to build the sources by following the guides below. As far as development is concerned I am going to post a roadmap document and might outline the architecture in more detail, for the moment you might want to read [where to start](https://github.com/marlowe-fw/Rhynn/wiki/Development:-Where-to-Start).
+## Pointers for Development
+* [Where to Start](https://github.com/marlowe-fw/Rhynn/wiki/Development:-Where-to-Start)
+* [Feature Roadmap](https://github.com/marlowe-fw/Rhynn/wiki/Roadmap)
 
 ## The Server
 * [Building the Server (Linux)](https://github.com/marlowe-fw/Rhynn/wiki/Building-the-Server (Linux\):-Required-Third-Party-Components)
