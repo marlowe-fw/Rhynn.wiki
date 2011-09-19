@@ -1,8 +1,5 @@
 ## Start Here
-I suggest, of course, you start by building the sources to get a first idea about what's involved. When you got the sources working, read on for some general info below. Then,
-
-* Have a look at the [Roadmap](https://github.com/marlowe-fw/Rhynn/wiki/Roadmap) to know what needs to be developed
-* Follow the information on [using the MessageGenerator](https://github.com/marlowe-fw/Rhynn/wiki/Using-the-MessageGenerator) which walks you through very substantial basics and gets you into the code quickly.
+I suggest, of course, you start by building the sources to get a first idea about what's involved. When you got the sources working, read on for some general info below.
 
 ## Examine the Server
 Afterwards take a look at the server. Start by examining the MinServer sub-project, then see how FWServer is derived from it. Have a look at FWServer.cpp. The various Module files in the FWServer project mostly handle incoming messages and all the remaining game logic. Have a look at FWServer::executeMessage(), this is where the correct message handler (function pointer) is invoked for the received message id.  
@@ -26,3 +23,10 @@ The modules in the FWServer have quite a lot of dependencies which not only make
 Automated testing is currently missing and adding it should be considered.
 
 Despite this, I think the foundations on the server side aren't that bad and this is something worth improving on. The client should be completed and then be ported to HTML 5.
+
+## Next
+* Have a look at the [Roadmap](https://github.com/marlowe-fw/Rhynn/wiki/Roadmap) to know what needs to be developed
+* Follow the information on [using the MessageGenerator](https://github.com/marlowe-fw/Rhynn/wiki/Using-the-MessageGenerator) which walks you through very substantial basics and gets you into the code quickly.
+
+
+
