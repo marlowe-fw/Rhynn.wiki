@@ -47,3 +47,6 @@ The build rules we have set up above make sure that required Qt meta files are a
 Copy Rhynn/server/MinServer/FWMessageGenerator/database.config.default to database.config. Edit it to contain your username and password for the MySQL database (schema fws_messages) in the form `username:password`. Note that the file needs to be present in the same folder where the MessageGenerator is executed.  
 If you run it from the IDE you do not need to copy the file elsewhere for now.
 
+## Next
+Read [Using the MessageGenerator](https://github.com/marlowe-fw/Rhynn/wiki/Using-the-MessageGenerator). This guide shows you how to implement messages and get started with coding.
+
