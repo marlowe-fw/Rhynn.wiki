@@ -163,9 +163,14 @@ We could theoretically save the chat message length because we have the the tota
 
 You can change the order of the fields for a message by clicking on the small up/down arrows. The add and Remove buttons below allow you to add new fields or remove existing ones. You can rename fields and change the details at any time (except for length and msgId). In order for the changes to be applied to the source files you have to regenerate the messages.
 
-todo:
+## Network Message Format and Conventions
+To sum up, here's a quick overview about how messages are typically composed:
 
-* Extra Page: Network Message Format and Conventions
+* Byte 1: Length byte, unsigned int, name in the MessageGenerator: length
+* Bytes 2-4: Message Id, unsigned int, name: msgId
+* Strings: Always add an unsigned int field of 1 byte in front of the actule string field, name doesn't matter but should indicate it is the length field for the following string field (e.g. chatTextLength). The string field itself should be of type string, length 0 (dynamic), max length should equal the max number of characters you want to be used for the string. Exceeding that limit will cause the message to be considered invalid.
+* Binary data: This works like strings, just use unsigned char* instead of string, see game_graphics_load_chunk for an example
+* Also see game_graphics_load_chunk for an example of a long message (when you want to send more than 255 bytes in one message).
 
 ## Walkthrough: Implementing a new Message, client and server
 At the time of this writing, there is no handling of messages for adding attribute points to attributes. This walkthrough illustrates how to 
