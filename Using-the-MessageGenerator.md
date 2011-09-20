@@ -193,7 +193,7 @@ For the symbolic name, the convention is all lowercase with underscores as separ
 Select Category (Game) and Module (Characters). Put "no" into long message and "yes" into generate server handler (a checkbox would be better, feel free to change the GUI accordingly). Add a description, I used: "Client requests to increase an attribute of the active character (co)."  
 Click on "Save Changes" on the bottom. After saving the message will be sorted in the list according to the id (it does not automatically scroll it into view, which is a missing feature).
 
-![Message Generator Main Window](http://www.rhynn.com/wiki/msg_gen_attr_01.jpg)
+![Message Generator Main Window](http://www.rhynn.com/wiki/msg_gen_attr_01.png)
 
 ### Add the basic fields
 With the message selected, click on "Add Field" on the bottom. In the row that gets added, set the name to "length". Add another field, this time change length to 3 and name to "msgId". Always add these two fields exactly like this for all messages you create. We will be adding more fields to the message later but for the moment we will focus on the remaining steps.
