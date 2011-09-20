@@ -17,18 +17,20 @@ On the client:
 ## Database
 The message meta information which is used by the MessageGenerator and which you manipulate through its interface is persisted in the fws_messages database schema in MySQL.
 
-Screenshot 1
-
 ## Message List
 
 When you start the MessageGenerator, you'll see a list of existing network messages on the left. 
 
-Screenshot 2: Ping message in list
+![Message Generator Main Window](http://www.rhynn.com/wiki/msg_gen_01.jpg)
 
 Note how messages are divided into modules which correspond to the actual module (game logic) source files in the FWServer sources. The symbolic id is a numeric value which uniquely identifies the message. This id is used by server and client. The id is chosen manually in ascending order, roughly chronological (login request comes before login response, comes before playfield request etc.) but still arbitrary.  
 The yes / no flag under in the handler column indicates whether this message has a handler. This means a handler on the server. Thus, if this flag is set to yes, this is a message which is meant to be received by the server, or, in other words, sent by the client to the server (client-originated, co).
 
-Take as an example the ping message, id 1024 (see screenshot). The module is "Generic", the symbolic name is "game_ping", and handler is set to "yes". That means the handler was generated in Rhynn/server/FWServer/ModuleGeneric.cpp. The name of the function is derived from the symbolic name, making it camel case at the underscore-boundaries, and the static prefix "handleMessage" - thus "game_ping" becomes "handleMessageGamePing" in ModuleGeneric.cpp:
+Take as an example the ping message, id 1024 (see screenshot). 
+
+![Ping Message](http://www.rhynn.com/wiki/msg_gen_ping.png)
+
+The module is "Generic", the symbolic name is "game_ping", and handler is set to "yes". That means the handler was generated in Rhynn/server/FWServer/ModuleGeneric.cpp. The name of the function is derived from the symbolic name, making it camel case at the underscore-boundaries, and the static prefix "handleMessage" - thus "game_ping" becomes "handleMessageGamePing" in ModuleGeneric.cpp:
 
 
 	/**
@@ -151,7 +153,7 @@ I wrote none of this code. The MessageGenerator did it for me. I could put custo
 Clicking on each of the messages in list will show the details for that message on the right under "Message Properties". 
 If you click on message with id 2740 for instance (game_character_chat_all_request) you will see the following properties:
 
-Screenshot4: Chat Message props
+![Chat All Message](http://www.rhynn.com/wiki/msg_chat_all.png)
 
 The description gives you a high-level overview of what this message is about. I also added the note "co" (client-originated) and "so" (server-originated) to indicate which way the message is sent. In this case it's a client message which goes to the server, so it says "(co)". The message obviously is sent by the client whenever you open the public chat window, type a message and send it (see the "sendTalkToAll" method and its use in FantasyWorldsGame.java on the client).  
 
@@ -191,6 +193,8 @@ For the symbolic name, the convention is all lowercase with underscores as separ
 Select Category (Game) and Module (Characters). Put "no" into long message and "yes" into generate server handler (a checkbox would be better, feel free to change the GUI accordingly). Add a description, I used: "Client requests to increase an attribute of the active character (co)."  
 Click on "Save Changes" on the bottom. After saving the message will be sorted in the list according to the id (it does not automatically scroll it into view, which is a missing feature).
 
+![Message Generator Main Window](http://www.rhynn.com/wiki/msg_gen_attr_01.jpg)
+
 ### Add the basic fields
 With the message selected, click on "Add Field" on the bottom. In the row that gets added, set the name to "length". Add another field, this time change length to 3 and name to "msgId". Always add these two fields exactly like this for all messages you create. We will be adding more fields to the message later but for the moment we will focus on the remaining steps.
 
@@ -204,6 +208,8 @@ Be sure that you have no pending changes (click "Save Changes"). Then click on "
 * Module classes (path): Location of the modules which contain the handler implementations `Rhynn/server/MinServer/FWServer`
 * Prefix for Modules: `Module`, e.g. this makes the name of the file and class for the character module be "ModuleCharacters"
 * Make sure you have write access to all the files and paths mentions and click on "Generate".
+
+![Message Generator Paths](http://www.rhynn.com/wiki/msg_gen_paths.png)
 
 Most of the code generated takes care of the message marshalling and mapping to the appropriate handler. Check out all the generated / updated files to get an idea. The only new file should be the message class `MsgGameCharacterIncreaseAttributeRequest.h`.  
 Check out ModuleCharacters.cpp. The MessageGenerator should have inserted the handler just before the `// %%GENERATOR_END%%HANDLER_IMPL%%` comment:
